@@ -3,6 +3,18 @@
 Điều khiển âm lượng và nhạc (phát/dừng, bài trước/sau) trên Mac từ điện thoại Android, qua Tailscale.
 Dùng được với mọi app phát nhạc: Spotify, Music, YouTube trên trình duyệt...
 
+## Cài nhanh (2 bước)
+1. **Điện thoại:** mở link sau và cài APK (cho phép cài từ nguồn không xác định):
+   https://github.com/ed-thuando/mactap/releases/latest/download/MacTap.apk
+2. **Mac:** dán lệnh này vào Terminal:
+   ```sh
+   git clone https://github.com/ed-thuando/mactap.git ~/mactap && ~/mactap/server/install.sh && ~/mactap/server/pair.sh
+   ```
+   Lệnh sẽ mở trang Accessibility: bật `mediakey`. Sau đó quét mã QR bằng camera điện thoại.
+   Nếu điện thoại đang cắm cáp adb, app tự được cài và kết nối luôn, không cần bước 1.
+
+Chi tiết từng bước ở dưới.
+
 ## Cần có
 - Mac và điện thoại cùng đăng nhập một tài khoản Tailscale, và đang bật Tailscale.
 - Trên Mac: Xcode Command Line Tools (`xcode-select --install`).
