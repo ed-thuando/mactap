@@ -11,5 +11,5 @@ export JAVA_HOME
 mkdir -p "$ROOT/dist"
 cp "$ROOT/android/app/build/outputs/apk/debug/app-debug.apk" "$ROOT/dist/MacTap.apk"
 cd "$ROOT" && rm -f dist/mactap.zip
-zip -qr dist/mactap.zip README.md server/install.sh server/pair.sh server/server.py server/mediakey.swift dist/MacTap.apk
+zip -qr dist/mactap.zip README.md AGENTS.md server/install.sh server/pair.sh server/server.py server/mediakey.swift dist/MacTap.apk
 echo "$ROOT/dist/mactap.zip"

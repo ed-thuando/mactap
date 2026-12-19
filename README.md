@@ -9,9 +9,10 @@ Dùng được với mọi app phát nhạc: Spotify, Music, YouTube trên trìn
 
 ## Cài trên Mac (một lần)
 ```sh
-unzip mactap.zip -d ~/mactap && cd ~/mactap
+git clone https://github.com/ed-thuando/mactap.git ~/mactap && cd ~/mactap
 ./server/install.sh
 ```
+(Hoặc tải `mactap.zip` ở mục [Releases](https://github.com/ed-thuando/mactap/releases), giải nén và chạy lệnh như trên.)
 - Server tự chạy mỗi khi đăng nhập, trên cổng 8799. Server chỉ nhận lệnh từ máy trong Tailscale và phải có token.
 - System Settings sẽ mở trang **Accessibility**: bật `mediakey` (nếu chưa có trong danh sách thì bấm **+** và chọn `build/mediakey`).
   Nếu thiếu quyền này, nút Phát/Dừng/Bài trước/Bài sau sẽ không chạy. Âm lượng vẫn chạy bình thường.
@@ -20,8 +21,9 @@ unzip mactap.zip -d ~/mactap && cd ~/mactap
 ```sh
 ./server/pair.sh
 ```
-- **Điện thoại đang cắm cáp (adb):** script tự cài app MacTap (từ `dist/MacTap.apk`) và điền sẵn địa chỉ và token. Không phải gõ gì.
-- **Không cắm cáp:** script hiện một mã QR. Cài `MacTap.apk` lên điện thoại trước, rồi quét QR bằng camera.
+- **Điện thoại đang cắm cáp (adb):** script tự cài app MacTap và điền sẵn địa chỉ và token. Không phải gõ gì.
+  APK lấy từ `dist/MacTap.apk`, nếu không có thì tự tải từ Releases.
+- **Không cắm cáp:** script hiện một mã QR. Cài [MacTap.apk](https://github.com/ed-thuando/mactap/releases/latest/download/MacTap.apk) lên điện thoại trước, rồi quét QR bằng camera.
   Sau khi quét xong thì xoá file `/tmp/mac-remote-pair.png`, vì trong đó có token.
 - Muốn nhập tay thì chạm vào tiêu đề "MacTap" trong app.
 
