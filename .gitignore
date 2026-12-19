@@ -1,0 +1,10 @@
+build/
+*.apk
+.gradle/
+local.properties
+android/app/build/
+android/build/
+dist/
+.ovis/
+.kotlin/
+.DS_Store
