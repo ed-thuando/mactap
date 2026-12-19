@@ -5,7 +5,9 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -34,7 +36,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -208,8 +209,7 @@ fun BubbleOverlay(r: Remote, left: Boolean, onDragStart: () -> Unit, onDrag: (Fl
                 }
                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(50)).background(Soft).padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
                     CircleBtn(Icons.AutoMirrored.Rounded.VolumeDown, 34.dp, Color.White, Ink, "Giảm") { r.call("/volume/down") }
-                    Text(if (r.muted) "Tắt tiếng" else r.volume?.let { "$it%" } ?: "—", Modifier.weight(1f),
-                        textAlign = TextAlign.Center, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Ink)
+                    VolumeBar(r, Modifier.weight(1f))
                     CircleBtn(Icons.AutoMirrored.Rounded.VolumeUp, 34.dp, Color.White, Ink, "Tăng") { r.call("/volume/up") }
                 }
             }
@@ -235,3 +235,26 @@ fun DismissTarget(hot: Boolean) =
         .background(if (hot) Burgundy else Color(0xCC1F1A1A)), contentAlignment = Alignment.Center) {
         Icon(Icons.Rounded.Close, "Ẩn bubble", tint = Color.White, modifier = Modifier.size(28.dp))
     }
+
+/** Drag sideways to set the volume; the red bar follows the finger and thickens while dragging. */
+@Composable
+private fun VolumeBar(r: Remote, modifier: Modifier) {
+    var drag by remember { mutableStateOf<Float?>(null) }
+    val shown = drag ?: (r.volume ?: 0).toFloat()
+    val barHeight by animateDpAsState(if (drag != null) 6.dp else 3.dp, label = "bar")
+    Column(modifier.height(34.dp).padding(horizontal = 10.dp).pointerInput(Unit) {
+        fun pct(x: Float) = (x / size.width * 100f).coerceIn(0f, 100f)
+        detectHorizontalDragGestures(
+            onDragStart = { drag = pct(it.x) },
+            onDragEnd = { drag?.let { v -> r.call("/volume/set?v=${v.toInt()}") }; drag = null },
+            onDragCancel = { drag = null }
+        ) { change, _ -> change.consume(); drag = pct(change.position.x) }
+    }, verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(if (r.muted && drag == null) "Tắt tiếng" else "${shown.toInt()}%",
+            fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = if (drag != null) Burgundy else Ink)
+        Spacer(Modifier.height(3.dp))
+        Box(Modifier.fillMaxWidth().height(barHeight).clip(RoundedCornerShape(50)).background(Color(0xFFE5DED7))) {
+            Box(Modifier.fillMaxWidth(shown / 100f).fillMaxHeight().background(Burgundy))
+        }
+    }
+}
